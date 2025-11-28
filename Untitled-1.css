@@ -1,0 +1,167 @@
+:root{
+  --bg:#fffcfc;
+  --card:#131018;
+  --accent:#f7266f;
+  --gold:#f70000;
+  --glass: rgba(112, 43, 182, 0.04);
+  --muted: rgba(226, 32, 32, 0.6);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,Arial,sans-serif;
+  background: radial-gradient(1200px 600px at 10% 20%, rgba(255,107,159,0.06), transparent),
+              radial-gradient(800px 500px at 90% 80%, rgba(246,211,101,0.03), transparent),
+              var(--bg);
+  color: #fc0404;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+
+.card{
+  width:100%;
+  max-width:900px;
+  border-radius:18px;
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  overflow:hidden;
+  position:relative;
+  padding:1.2rem;
+  display:grid;
+  grid-template-columns: 1fr 360px;
+  gap:1.5rem;
+  align-items:center;
+  border:1px solid rgba(255,255,255,0.04);
+}
+
+/* === TEXT === */
+h1{
+  font-family: 'Playfair Display', serif;
+  margin:0 0 0.8rem 0;
+  font-size:2.4rem;
+  letter-spacing: -0.02em;
+  color:var(--gold);
+}
+
+.message{
+  background: rgba(255,255,255,0.08);
+  border-radius:12px;
+  padding:1rem 1.1rem;
+  line-height:1.7;
+  color:#000000;
+  border:1px solid rgba(255,255,255,0.03);
+  font-size:1.1rem;
+}
+
+.love-heart{
+  position:absolute;
+  right:14px;
+  top:12px;
+  font-size:24px;
+}
+
+.btn{
+  background: linear-gradient(90deg, var(--accent), #fff89d);
+  border:none;
+  padding:0.75rem 1.3rem;
+  border-radius:999px;
+  font-weight:600;
+  cursor:pointer;
+  color:#081018;
+  font-size:1.05rem;
+}
+
+/* === PHOTO === */
+.right{
+  padding:0.5rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1rem;
+}
+
+.photo{
+  width:100%;
+  max-width:350px;
+  height:350px;
+  border-radius:20px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* ===== MOBILE PERFECT ===== */
+@media (max-width:880px){
+  body{
+    padding:0.6rem;
+  }
+
+  .card{
+    grid-template-columns:1fr;
+    padding:1rem;
+    gap:1rem;
+  }
+
+  h1{
+    font-size:2rem;
+    text-align:center;
+  }
+
+  .love-heart{
+    right:10px;
+    top:10px;
+    font-size:20px;
+  }
+
+  .message{
+    font-size:1.05rem;
+    padding:0.9rem;
+    text-align:center;
+  }
+
+  .photo{
+    max-width:260px;
+    height:260px;
+    border-radius:16px;
+  }
+
+  .btn{
+    width:100%;
+    text-align:center;
+    margin-top:0.5rem;
+  }
+
+  .cta-row{
+    justify-content:center;
+  }
+}
+
+/* EXTRA SMALL PHONES – iPhone SE, small Android */
+@media (max-width:420px){
+  h1{ font-size:1.7rem; }
+
+  .message{ font-size:0.95rem; }
+
+  .photo{
+    max-width:210px;
+    height:210px;
+  }
+
+  .btn{
+    font-size:0.95rem;
+    padding:0.65rem 1rem;
+  }
+}

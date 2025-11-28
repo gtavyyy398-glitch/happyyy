@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday — A Little Love Letter</title>
+  <link rel="stylesheet" href="Untitled-1.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="left">
+      <div class="love-heart">❤️</div>
+      <h1>Happy Birthday</h1>
+
+      <div class="message" id="message">
+        <p>
+          lyoum na7tafe bi a7la nhar inajem isir fi denya howa 3id miledek ,lyouma na7tafel bi a7la insena fi denya, w bi ahamitek eli tzid fi 7yeti kol youm w kol d9i9a, sn nchalah kol 3am wenti 7aya bi 100000 5ir🌹
+        </p>
+
+        <p style="margin-top:0.75rem; font-weight:600; color:var(--gold);">ton amour D</p>
+
+        <div class="signature">
+          <span>(Désolé ma najamtech na3tik 7aja malmousa)</span>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="btn" id="surpriseBtn">Surprise me</button>
+      </div>
+    </div>
+
+    <aside class="right">
+      <div class="photo">
+        <img id="photo" src="587675847_17904590583297973_6900851528773816565_n.jpg" alt="Photo">
+      </div>
+    </aside>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <script>
+    const overlay = document.getElementById('overlay');
+    const surpriseBtn = document.getElementById('surpriseBtn');
+
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+
+    function makeParticle(type){
+      const el = document.createElement('div');
+      const size = Math.round(rand(8,22));
+      el.style.position='absolute';
+      el.style.left = rand(10,90)+'%';
+      el.style.top = rand(10,40)+'%';
+
+      if(type==='heart'){
+        el.innerText='❤';
+        el.style.fontSize = rand(14,38)+'px';
+        el.style.opacity = rand(0.7,1);
+      } else {
+        el.style.width = size+'px';
+        el.style.height = size+'px';
+        el.style.borderRadius = rand(0,50)+'%';
+        el.style.background = `linear-gradient(180deg, rgba(255,107,159,${rand(0.6,1)}), rgba(246,211,101,${rand(0.4,0.9)}))`;
+      }
+
+      overlay.appendChild(el);
+
+      const duration = rand(1800,3500);
+      el.animate([
+        { transform: `translateY(0) rotate(${rand(-60,60)}deg)`},
+        { transform: `translateY(${rand(120,260)}px) rotate(${rand(100,400)}deg)`, opacity:0 }
+      ],{duration,easing:'cubic-bezier(.2,.8,.2,1)'});
+
+      setTimeout(()=> el.remove(), duration+50);
+    }
+
+    function launchSurprise(){
+      for(let i=0;i<24;i++){
+        setTimeout(()=> makeParticle(Math.random()>0.6?'heart':'dot'), i*40);
+      }
+    }
+
+    surpriseBtn.addEventListener('click', launchSurprise);
+  </script>
+
+</body>
+</html>
